@@ -1,0 +1,27 @@
+﻿<SyntaxDefinition name="JavaScript" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Template" foreground="{STR}" />
+  <Color name="Escape" foreground="{ESC}" />
+  <Color name="Regex" foreground="{ESC}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Property" foreground="{PROP}" />
+  <RuleSet>
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Template" begin="`" end="(?&lt;!`)`" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="String" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Function">\b[A-Za-z_$][A-Za-z0-9_$]*(?=\s*\()</Rule>
+    <Rule color="Property">\.[A-Za-z_$][A-Za-z0-9_$]*</Rule>
+    <Rule color="Keyword">\b(break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|function|if|import|in|instanceof|new|of|return|static|super|switch|this|throw|try|typeof|var|void|while|with|yield|async|await|let|get|set)\b</Rule>
+    <Rule color="Constant">\b(true|false|null|undefined|NaN|Infinity)\b</Rule>
+    <Rule color="Type">\b(number|string|boolean|object|symbol|bigint|any|unknown|never|void|interface|type|namespace|enum|declare|readonly|is|keyof|infer|satisfies|abstract|implements|public|private|protected)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?[nN]?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

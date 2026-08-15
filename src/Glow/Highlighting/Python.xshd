@@ -1,0 +1,26 @@
+﻿<SyntaxDefinition name="Python" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="TripleString" foreground="{STR}" />
+  <Color name="Escape" foreground="{ESC}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Builtin" foreground="{CONST}" />
+  <Color name="Decorator" foreground="{ATTR}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <RuleSet>
+    <Span color="Comment" begin="#" end="$" />
+    <Span color="TripleString" begin="&quot;&quot;&quot;" end="&quot;&quot;&quot;" multiline="true" />
+    <Span color="TripleString" begin="'''" end="'''" multiline="true" />
+    <Span color="String" begin="[fFrRbBuU]?&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="String" begin="[fFrRbBuU]?'" end="(?&lt;!\\)'" />
+    <Span color="Decorator" begin="@[A-Za-z_][A-Za-z0-9_.]*" end="$" />
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|match|case)\b</Rule>
+    <Rule color="Constant">\b(True|False|None|self|cls)\b</Rule>
+    <Rule color="Builtin">\b(print|len|range|type|str|int|float|list|dict|set|tuple|bool|object|super|isinstance|issubclass|repr|abs|all|any|bin|bytes|callable|chr|classmethod|complex|delattr|dir|divmod|enumerate|eval|exec|filter|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|iter|locals|map|max|memoryview|min|next|oct|open|ord|pow|property|reversed|round|setattr|slice|sorted|staticmethod|sum|vars|zip|Exception|ValueError|TypeError|KeyError|IndexError|RuntimeError|NameError)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?[jJ]?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

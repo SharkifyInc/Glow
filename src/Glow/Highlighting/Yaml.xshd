@@ -1,0 +1,19 @@
+﻿<SyntaxDefinition name="YAML" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="Key" foreground="{PROP}" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Anchor" foreground="{ATTR}" />
+  <Color name="Tag" foreground="{TAG}" />
+  <RuleSet>
+    <Span color="Comment" begin="#" end="$" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="String" begin="'" end="'" />
+    <Rule color="Key">^[A-Za-z0-9_-]+(?=\s*:)</Rule>
+    <Rule color="Anchor">&amp;[A-Za-z0-9_-]+|\*[A-Za-z0-9_-]+</Rule>
+    <Rule color="Tag">![A-Za-z0-9_-]+</Rule>
+    <Rule color="Constant">\b(true|false|null|yes|no|on|off|True|False|None|Yes|No|On|Off|TRUE|FALSE|NULL|YES|NO|ON|OFF)\b</Rule>
+    <Rule color="Number">-?\b\d+(\.\d+)?([eE][+-]?\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

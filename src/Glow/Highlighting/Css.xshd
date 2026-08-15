@@ -1,0 +1,23 @@
+﻿<SyntaxDefinition name="CSS" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Property" foreground="{PROP}" />
+  <Color name="Selector" foreground="{TAG}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Color" foreground="{CONST}" />
+  <Color name="AtRule" foreground="{ATTR}" />
+  <RuleSet>
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="String" begin="&quot;" end="&quot;" />
+    <Span color="String" begin="'" end="'" />
+    <Rule color="AtRule">@[A-Za-z-]+</Rule>
+    <Rule color="Property">\b[A-Za-z-]+(?=\s*:)</Rule>
+    <Rule color="Selector">[.#][A-Za-z0-9_-]+</Rule>
+    <Rule color="Function">\b[A-Za-z-]+(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(important|inherit|initial|unset|auto|none|block|inline|flex|grid|absolute|relative|fixed|static|sticky|solid|dashed|dotted|hidden|visible|bold|italic|normal|nowrap|wrap|left|right|center|top|bottom|transparent)\b</Rule>
+    <Rule color="Color">#[0-9A-Fa-f]{3,8}\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?(px|em|rem|vh|vw|vmin|vmax|%|s|ms|deg|fr|ch|ex|cm|mm|in|pt|pc)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

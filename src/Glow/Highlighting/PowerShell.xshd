@@ -1,0 +1,24 @@
+﻿<SyntaxDefinition name="PowerShell" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Variable" foreground="{VAR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Cmdlet" foreground="{PROP}" />
+  <RuleSet>
+    <Span color="Comment" begin="#" end="$" />
+    <Span color="Comment" begin="&lt;#" end="#&gt;" multiline="true" />
+    <Span color="String" begin="&quot;" end="(?&lt;!`)&quot;" />
+    <Span color="String" begin="'" end="'" />
+    <Rule color="Variable">\$[A-Za-z_][A-Za-z0-9_]*|\$\{[^}]+\}</Rule>
+    <Rule color="Cmdlet">\b[A-Z][A-Za-z]*-[A-Za-z-]+</Rule>
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(function|param|begin|process|end|dynamicparam|filter|workflow|class|enum|namespace|using|module|scriptblock)\b</Rule>
+    <Rule color="ControlKeyword">\b(if|else|elseif|switch|foreach|for|while|do|until|break|continue|return|exit|throw|try|catch|finally|trap)\b</Rule>
+    <Rule color="Constant">\b(\$true|\$false|\$null|\$this|\$_|\$PSItem)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

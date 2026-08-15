@@ -1,0 +1,33 @@
+﻿<SyntaxDefinition name="Rust" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="DocComment" foreground="{COM}" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Char" foreground="{STR}" />
+  <Color name="RawString" foreground="{STR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Attribute" foreground="{ATTR}" />
+  <Color name="Macro" foreground="{FN}" />
+  <Color name="Lifetime" foreground="{ATTR}" />
+  <RuleSet>
+    <Span color="DocComment" begin="///" end="$" />
+    <Span color="DocComment" begin="//!" end="$" />
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Attribute" begin="#!?\[" end="\]" multiline="true" />
+    <Span color="RawString" begin="r#&quot;" end="&quot;#" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="Char" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Macro">\b[A-Za-z_][A-Za-z0-9_]*(?=!)</Rule>
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Lifetime">'[a-z_][a-z0-9_]*</Rule>
+    <Rule color="Keyword">\b(as|async|await|break|const|continue|crate|dyn|else|enum|extern|false|fn|for|if|impl|in|let|loop|match|mod|move|mut|pub|ref|return|self|Self|static|struct|super|trait|true|type|unsafe|use|where|while|abstract|become|box|do|final|macro|override|priv|typeof|unsized|virtual|yield|try)\b</Rule>
+    <Rule color="Type">\b(bool|char|f32|f64|i8|i16|i32|i64|i128|isize|str|String|u8|u16|u32|u64|u128|usize|Vec|Option|Result|Box|Rc|Arc|Cow|HashMap|HashSet|BTreeMap|BTreeSet)\b</Rule>
+    <Rule color="Constant">\b(true|false|None|Some|Ok|Err|panic!)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?([fF]32|[fF]64|usize|isize|u8|u16|u32|u64|i8|i16|i32|i64)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

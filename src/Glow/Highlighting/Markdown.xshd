@@ -1,0 +1,24 @@
+﻿<SyntaxDefinition name="Markdown" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Heading" foreground="{FN}" fontWeight="bold" />
+  <Color name="Bold" foreground="{KEY}" fontWeight="bold" />
+  <Color name="Italic" foreground="{ATTR}" fontStyle="italic" />
+  <Color name="Code" foreground="{STR}" />
+  <Color name="Link" foreground="{CONST}" />
+  <Color name="Url" foreground="{STR}" />
+  <Color name="List" foreground="{NUM}" />
+  <Color name="Quote" foreground="{COM}" fontStyle="italic" />
+  <Color name="HorizontalRule" foreground="{NUM}" />
+  <RuleSet>
+    <Span color="Code" begin="```" end="```" multiline="true" />
+    <Span color="Code" begin="~~~~" end="~~~~" multiline="true" />
+    <Span color="Code" begin="`" end="`" />
+    <Span color="Url" begin="&lt;" end="&gt;" />
+    <Rule color="Heading">^#{1,6}\s.*$</Rule>
+    <Rule color="Bold">\*\*.*?\*\*|__.*?__</Rule>
+    <Rule color="Italic">\*[^*]+\*|_[^_]+_</Rule>
+    <Rule color="Link">\[[^\]]*\]\([^)]*\)</Rule>
+    <Rule color="List">^\s*[-*+]\s|\d+\.\s</Rule>
+    <Rule color="Quote">^&gt;\s</Rule>
+    <Rule color="HorizontalRule">^\s*(-{3,}|\*{3,}|_{3,})\s*$</Rule>
+  </RuleSet>
+</SyntaxDefinition>

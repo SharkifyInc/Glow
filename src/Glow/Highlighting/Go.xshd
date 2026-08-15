@@ -1,0 +1,25 @@
+﻿<SyntaxDefinition name="Go" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="RawString" foreground="{STR}" />
+  <Color name="Char" foreground="{STR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <RuleSet>
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="RawString" begin="`" end="`" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="Char" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(package|import|func|type|struct|interface|map|chan|const|var|go|defer|select|range|fallthrough)\b</Rule>
+    <Rule color="ControlKeyword">\b(if|else|for|switch|case|default|break|continue|return|goto)\b</Rule>
+    <Rule color="Type">\b(int|int8|int16|int32|int64|uint|uint8|uint16|uint32|uint64|uintptr|float32|float64|complex64|complex128|byte|rune|string|bool|error|any|comparable)\b</Rule>
+    <Rule color="Constant">\b(true|false|nil|iota)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?[i]?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

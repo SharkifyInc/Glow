@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="Glow.Controls.EditorPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit">
+    <Grid>
+        <ae:TextEditor x:Name="Editor"
+                       FontFamily="Cascadia Code, Consolas"
+                       FontSize="13.5"
+                       ShowLineNumbers="True"
+                       WordWrap="False"
+                       HorizontalScrollBarVisibility="Auto"
+                       VerticalScrollBarVisibility="Auto">
+            <ae:TextEditor.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Cut" Click="Cut_Click"/>
+                    <MenuItem Header="Copy" Click="Copy_Click"/>
+                    <MenuItem Header="Paste" Click="Paste_Click"/>
+                    <MenuItem Header="Select All" Click="SelectAll_Click"/>
+                    <Separator/>
+                    <MenuItem Header="AI: explain code" Click="Explain_Click"/>
+                    <MenuItem Header="AI: fix errors" Click="Fix_Click"/>
+                    <MenuItem Header="AI: optimize" Click="Optimize_Click"/>
+                    <MenuItem Header="AI: add comments" Click="Comment_Click"/>
+                </ContextMenu>
+            </ae:TextEditor.ContextMenu>
+        </ae:TextEditor>
+    </Grid>
+</UserControl>

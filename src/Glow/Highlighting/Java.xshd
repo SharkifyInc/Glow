@@ -1,0 +1,27 @@
+﻿<SyntaxDefinition name="Java" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="Javadoc" foreground="{COM}" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Char" foreground="{STR}" />
+  <Color name="Escape" foreground="{ESC}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Annotation" foreground="{ATTR}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <RuleSet>
+    <Span color="Javadoc" begin="/\*\*" end="\*/" multiline="true" />
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Annotation" begin="@[A-Za-z_][A-Za-z0-9_.]*" end="$" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="Char" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(abstract|break|case|catch|class|const|continue|default|do|else|enum|extends|final|finally|for|goto|if|implements|import|instanceof|interface|native|new|package|private|protected|public|return|static|strictfp|super|switch|synchronized|this|throw|throws|transient|try|volatile|while|record|sealed|permits|non-sealed|var|yield|assert|module|requires|exports|opens|provides|uses|with)\b</Rule>
+    <Rule color="Constant">\b(true|false|null|this|super)\b</Rule>
+    <Rule color="Type">\b(byte|short|int|long|float|double|boolean|char|void)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?[lLfFdD]*\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

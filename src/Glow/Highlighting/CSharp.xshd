@@ -1,0 +1,30 @@
+﻿<SyntaxDefinition name="C#" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="VerbatimString" foreground="{STR}" />
+  <Color name="Char" foreground="{STR}" />
+  <Color name="Escape" foreground="{ESC}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Preprocessor" foreground="{PRE}" />
+  <Color name="Attribute" foreground="{ATTR}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Delimiter" foreground="{DELIM}" />
+  <RuleSet>
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Attribute" begin="\[" end="\]" multiline="true" />
+    <Span color="Preprocessor" begin="#" end="$" />
+    <Span color="VerbatimString" begin="@&quot;" end="&quot;" multiline="true" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="Char" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(abstract|as|base|break|case|catch|checked|class|const|continue|default|delegate|do|else|enum|event|explicit|extern|finally|fixed|for|foreach|goto|if|implicit|in|interface|internal|is|lock|namespace|new|operator|out|override|params|private|protected|public|readonly|ref|return|sealed|sizeof|stackalloc|static|struct|switch|throw|try|typeof|unchecked|unsafe|using|virtual|volatile|while|async|await|get|set|add|remove|value|record|init|required|file|partial|when|yield)\b</Rule>
+    <Rule color="Constant">\b(true|false|null|this)\b</Rule>
+    <Rule color="Type">\b(int|byte|char|decimal|object|string|bool|float|double|long|short|uint|ulong|ushort|sbyte|nint|nuint|var|dynamic)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?[fFdDmMuUlL]*\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

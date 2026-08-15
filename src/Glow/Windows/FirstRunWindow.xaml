@@ -1,0 +1,47 @@
+<Window x:Class="Glow.Windows.FirstRunWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glow — Setup"
+        Width="640" Height="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextPrimary}"
+        FontSize="13">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource Accent}"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="&#x2726;" FontSize="11" Foreground="{DynamicResource TextOnAccent}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="Welcome to Glow" FontSize="21" FontWeight="SemiBold" Margin="10,0,0,0"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock Text="Your AI code editor for Windows" FontSize="12.5" Foreground="{DynamicResource TextSecondary}"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <ContentControl x:Name="StepHost" Grid.Row="1"/>
+
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="StepLabel" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"
+                       FontSize="12"/>
+            <Button x:Name="BackButton" Grid.Column="1" Content="Back" Width="96" Height="36" Margin="0,0,10,0"
+                    Style="{StaticResource GhostButton}" Click="Back_Click" IsEnabled="False"/>
+            <Button x:Name="NextButton" Grid.Column="2" Content="Next" Width="120" Height="36"
+                    Style="{StaticResource AccentButton}" Click="Next_Click"/>
+        </Grid>
+    </Grid>
+</Window>

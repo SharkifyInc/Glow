@@ -1,0 +1,22 @@
+﻿<SyntaxDefinition name="Bash" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Variable" foreground="{VAR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <RuleSet>
+    <Span color="Comment" begin="#" end="$" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="String" begin="'" end="'" />
+    <Span color="String" begin="`" end="`" />
+    <Rule color="Variable">\$[A-Za-z_][A-Za-z0-9_]*|\$\{[^}]+\}|&lt;\(|&gt;\(</Rule>
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\(\))</Rule>
+    <Rule color="Keyword">\b(function|alias|export|local|declare|typeset|readonly|select|case|esac|fi|done|then|elif|in|do)\b</Rule>
+    <Rule color="ControlKeyword">\b(if|else|for|while|until|break|continue|return|exit|source|shift|eval|exec|trap|set|unset)\b</Rule>
+    <Rule color="Constant">\b(true|false|null|yes|no)\b</Rule>
+    <Rule color="Number">\b\d+\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

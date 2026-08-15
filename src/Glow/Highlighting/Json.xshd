@@ -1,0 +1,16 @@
+﻿<SyntaxDefinition name="JSON" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="String" foreground="{STR}" />
+  <Color name="Key" foreground="{PROP}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Escape" foreground="{ESC}" />
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <RuleSet>
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Key" begin="&quot;" end="&quot;(?=\s*:)" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Rule color="Constant">\b(true|false|null)\b</Rule>
+    <Rule color="Number">-?\b\d+(\.\d+)?([eE][+-]?\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

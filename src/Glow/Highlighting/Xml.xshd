@@ -1,0 +1,20 @@
+﻿<SyntaxDefinition name="XML" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="TagName" foreground="{TAG}" />
+  <Color name="AttrName" foreground="{ATTRN}" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="CData" foreground="{STR}" />
+  <Color name="Entity" foreground="{CONST}" />
+  <Color name="Declaration" foreground="{COM}" />
+  <RuleSet>
+    <Span color="Comment" begin="&lt;!--" end="--&gt;" multiline="true" />
+    <Span color="CData" begin="&lt;!\[CDATA\[" end="\]\]&gt;" multiline="true" />
+    <Span color="Declaration" begin="&lt;\?" end="\?&gt;" multiline="true" />
+    <Span color="Declaration" begin="&lt;!" end="&gt;" multiline="true" />
+    <Span color="String" begin="&quot;" end="&quot;" />
+    <Span color="String" begin="'" end="'" />
+    <Rule color="TagName">&lt;/?[A-Za-z_][A-Za-z0-9_.:-]*</Rule>
+    <Rule color="AttrName">\b[A-Za-z_:][A-Za-z0-9_:.-]*(?=\s*=)</Rule>
+    <Rule color="Entity">&amp;[A-Za-z0-9#]+;|&lt;|&gt;</Rule>
+  </RuleSet>
+</SyntaxDefinition>

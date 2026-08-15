@@ -1,0 +1,25 @@
+﻿<SyntaxDefinition name="C++" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Char" foreground="{STR}" />
+  <Color name="Escape" foreground="{ESC}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Preprocessor" foreground="{PRE}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <RuleSet>
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="Preprocessor" begin="#" end="$" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="Char" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(auto|break|case|catch|class|const|constexpr|continue|decltype|default|delete|do|else|enum|explicit|export|extern|for|friend|goto|if|inline|mutable|namespace|new|noexcept|nullptr|operator|private|protected|public|register|reinterpret_cast|return|sizeof|static|static_cast|struct|switch|template|this|throw|try|typedef|typeid|typename|union|using|virtual|volatile|while|co_await|co_return|co_yield|concept|consteval|constinit|requires)\b</Rule>
+    <Rule color="Constant">\b(true|false|nullptr|this)\b</Rule>
+    <Rule color="Type">\b(bool|char|char16_t|char32_t|double|float|int|long|short|signed|unsigned|void|wchar_t|size_t|int8_t|int16_t|int32_t|int64_t|uint8_t|uint16_t|uint32_t|uint64_t|auto)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?([eE][+-]?\d+)?[uUlLfF]*\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

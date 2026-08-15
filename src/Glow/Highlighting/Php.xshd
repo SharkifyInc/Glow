@@ -1,0 +1,28 @@
+﻿<SyntaxDefinition name="PHP" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="DocComment" foreground="{COM}" />
+  <Color name="String" foreground="{STR}" />
+  <Color name="Variable" foreground="{VAR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Keyword" foreground="{KEY}" />
+  <Color name="ControlKeyword" foreground="{CTRL}" />
+  <Color name="Type" foreground="{TYPE}" />
+  <Color name="Function" foreground="{FN}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <Color name="Builtin" foreground="{PROP}" />
+  <RuleSet>
+    <Span color="DocComment" begin="/\*\*" end="\*/" multiline="true" />
+    <Span color="Comment" begin="//" end="$" />
+    <Span color="Comment" begin="#" end="$" />
+    <Span color="Comment" begin="/\*" end="\*/" multiline="true" />
+    <Span color="String" begin="&quot;" end="(?&lt;!\\)&quot;" />
+    <Span color="String" begin="'" end="(?&lt;!\\)'" />
+    <Rule color="Variable">\$[A-Za-z_][A-Za-z0-9_]*</Rule>
+    <Rule color="Function">\b[A-Za-z_][A-Za-z0-9_]*(?=\s*\()</Rule>
+    <Rule color="Keyword">\b(abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|do|echo|else|elseif|empty|enddeclare|endfor|endforeach|endif|endswitch|endwhile|enum|exit|extends|final|finally|fn|for|foreach|function|global|goto|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|xor|yield|yield from)\b</Rule>
+    <Rule color="Type">\b(int|float|string|bool|array|object|mixed|void|never|iterable|callable|null|false|true|self|parent|static)\b</Rule>
+    <Rule color="Constant">\b(true|false|null)\b</Rule>
+    <Rule color="Builtin">\b(phpinfo|print_r|var_dump|is_array|is_string|is_int|is_float|is_bool|is_null|is_object|is_callable|count|array_map|array_filter|array_merge|array_keys|array_values|explode|implode|strlen|strpos|substr|str_replace|trim|htmlspecialchars|json_encode|json_decode|file_get_contents|file_put_contents|fopen|fwrite|fclose|session_start|header|date|time|rand|mt_rand|round|floor|ceil|abs|max|min|sqrt|pow)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>

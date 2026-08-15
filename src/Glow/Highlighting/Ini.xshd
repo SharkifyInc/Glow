@@ -1,0 +1,16 @@
+﻿<SyntaxDefinition name="INI" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="{COM}" fontStyle="italic" />
+  <Color name="Section" foreground="{FN}" fontWeight="bold" />
+  <Color name="Key" foreground="{PROP}" />
+  <Color name="Value" foreground="{STR}" />
+  <Color name="Number" foreground="{NUM}" />
+  <Color name="Constant" foreground="{CONST}" />
+  <RuleSet>
+    <Span color="Comment" begin="[#;]" end="$" />
+    <Rule color="Section">^\[[^\]]+\]</Rule>
+    <Rule color="Key">^[A-Za-z0-9_.-]+(?=\s*=)</Rule>
+    <Rule color="Constant">\b(true|false|yes|no|on|off|TRUE|FALSE|YES|NO|ON|OFF)\b</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?\b</Rule>
+    <Rule color="Value">(?&lt;==\s).+</Rule>
+  </RuleSet>
+</SyntaxDefinition>

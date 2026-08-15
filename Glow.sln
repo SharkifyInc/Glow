@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{EBD57F90-DAA2-405B-83D9-03D1CD71AE1D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Glow", "src\Glow\Glow.csproj", "{4EF6552A-FDEE-46CD-B184-D96A4D1C4CBF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4EF6552A-FDEE-46CD-B184-D96A4D1C4CBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EF6552A-FDEE-46CD-B184-D96A4D1C4CBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EF6552A-FDEE-46CD-B184-D96A4D1C4CBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EF6552A-FDEE-46CD-B184-D96A4D1C4CBF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4EF6552A-FDEE-46CD-B184-D96A4D1C4CBF} = {EBD57F90-DAA2-405B-83D9-03D1CD71AE1D}
+	EndGlobalSection
+EndGlobal
